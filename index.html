@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula Desk</title>
+  <meta name="description" content="Ask a question about your Excel file in plain English. Get the answer and the Excel formula that works it out. Runs in your browser; the file never leaves your computer.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2311151b'/><text x='50%' y='58%' font-family='Georgia' font-style='italic' font-weight='700' font-size='34' fill='%233ddc84' text-anchor='middle' dominant-baseline='middle'>fx</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="Formula Desk, start again"><span class="brand__fx" aria-hidden="true">fx</span><span><strong>Formula Desk</strong><small>Ask your spreadsheet. Get the formula.</small></span></a>
+    <span class="spacer"></span>
+    <button class="btn btn--ghost" id="btn-new" hidden>Use another file</button>
+    <button class="btn btn--primary" id="btn-book" hidden disabled>Download workbook</button>
+  </header>
+
+  <main id="start" class="start">
+    <section class="hero">
+      <p class="eyebrow">For anyone who lives in Excel</p>
+      <h1>Ask your spreadsheet a question.<br><span>Get the answer and the formula.</span></h1>
+      <p class="lead">Type "total revenue in Dubai last month" or "top 5 customers by profit". Formula Desk works out the number and writes the exact Excel formula behind it, so you can check it, reuse it and learn it.</p>
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" accept=".xlsx,.xlsm,.xls,.csv" hidden>
+        <span class="drop__icon" aria-hidden="true">⇪</span>
+        <strong>Drop an Excel or CSV file here</strong>
+        <span>or click to choose one</span>
+      </label>
+      <div class="row center">
+        <button class="btn btn--primary btn--lg" id="btn-sample">Try it with sample data</button>
+        <button class="btn btn--ghost btn--lg" id="btn-sample-file">Download the sample file</button>
+      </div>
+      <p class="private"><span aria-hidden="true">●</span> Your file is read inside this browser. Nothing is uploaded or stored.</p>
+    </section>
+    <section class="how" aria-label="How it works">
+      <div><b>1</b><h3>Open a file</h3><p>Any sheet with headings. It finds the heading row and works out which columns hold numbers, dates and text.</p></div>
+      <div><b>2</b><h3>Ask in plain English</h3><p>Totals, averages, counts, top 5, by month, share of total, filters like "unpaid" or "over 5,000".</p></div>
+      <div><b>3</b><h3>Get the formula</h3><p>SUMIFS, COUNTIFS, MAXIFS and more, written for your sheet and explained line by line. Download them all as a live workbook.</p></div>
+    </section>
+  </main>
+
+  <div id="desk" class="desk" hidden>
+    <aside class="side" aria-label="Your file">
+      <section class="card file">
+        <div class="file__name" id="file-name"></div>
+        <div class="file__meta" id="file-meta"></div>
+        <div class="file__opts">
+          <label class="field" id="sheet-field">Sheet <select id="sheet"></select></label>
+          <label class="field">Heading row <input type="number" id="header" min="1" max="50"></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Columns <span class="muted small">click to add to your question</span></h2>
+        <ul class="cols" id="cols"></ul>
+      </section>
+      <section class="card">
+        <h2>Try asking</h2>
+        <ul class="ideas" id="ideas"></ul>
+      </section>
+    </aside>
+    <section class="chat" aria-label="Questions and answers">
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <form class="ask" id="ask" autocomplete="off">
+        <input id="q" type="text" placeholder="Ask about your data, for example: total revenue by region in Q2" aria-label="Your question">
+        <button class="btn btn--primary" type="submit">Ask</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <footer class="foot">Built by Roystan Passanha. Rule-based, so the same question always gives the same answer. <a href="https://github.com/Roystan-passanha/formula-desk">Source code</a></footer>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
