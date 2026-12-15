@@ -4,18 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Add Formula Desk to Excel</title>
-  <meta name="description" content="How to add the Formula Desk button to Excel on the web, Windows or Mac.">
+  <meta name="description" content="Add the Formula Desk button to Excel on a Mac, Windows or Excel on the web in about a minute.">
   <link rel="icon" href="icon-32.png">
   <link rel="stylesheet" href="../styles.css">
   <style>
-    .guide { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 56px; display: grid; gap: 22px; }
+    .guide { width: min(820px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0 56px; display: grid; gap: 20px; }
     .guide h1 { font-size: clamp(28px, 4.4vw, 42px); letter-spacing: -0.02em; line-height: 1.1; }
-    .guide h2 { font-size: 19px; text-transform: none; letter-spacing: 0; color: var(--text); }
-    .guide ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } .guide li { color: var(--text); }
-    .guide code { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+    .guide h2 { font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--text); }
     .guide .lead { margin: 0; }
-    .what { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .what div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; } .what b { display: block; margin-bottom: 4px; } .what p { color: var(--text-2); font-size: 14px; }
-    @media (max-width: 760px) { .what { grid-template-columns: 1fr; } }
+    .os { display: flex; gap: 6px; flex-wrap: wrap; } .os button { flex: 1; min-width: 140px; padding: 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 15px; } .os button.is-on { border-color: var(--green); background: var(--green-wash); color: var(--green); }
+    .steps2 { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+    .steps2 > li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .steps2 > li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: var(--green-ink); font-weight: 700; }
+    .steps2 p { color: var(--text); } .steps2 .muted { margin-top: 4px; }
+    .cmd { margin-top: 8px; background: #0a0d11; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .cmd pre { margin: 0; padding: 12px 14px; font: 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+    .cmd__bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-2); }
+    .guide code { font-family: var(--mono); font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+    details { border-top: 1px solid var(--line); padding-top: 10px; } summary { cursor: pointer; color: var(--text-2); font-weight: 600; font-size: 14px; }
+    .guide .btn { text-decoration: none; display: inline-block; white-space: normal; text-align: center; }
   </style>
 </head>
 <body>
@@ -23,55 +30,64 @@
     <a class="brand" href="../"><span class="brand__fx" aria-hidden="true">fx</span><span><strong>Formula Desk</strong><small>Ask your spreadsheet. Get the formula.</small></span></a>
   </header>
   <main class="guide">
-    <p class="eyebrow">Excel add-in</p>
-    <h1>Use Formula Desk inside Excel</h1>
-    <p class="lead">Add a Formula Desk button to Excel's Home tab. It opens a panel next to your sheet that reads the data where it is. Nothing to upload: ask a question, then put the formula straight into a cell.</p>
-    <div class="what">
-      <div><b>Ask</b><p>Totals, counts, top 5, by month, share of total. The answer and its formula, for the sheet you have open.</p></div>
-      <div><b>Put it in a cell</b><p>One click writes the formula, or a whole table of them, at the cell you selected. Excel then works it out and the panel checks it matches.</p></div>
-      <div><b>Add a column</b><p>VAT amount, price including or before VAT, an increase or discount, or each row's share of the total.</p></div>
+    <p class="eyebrow">Excel add-in · about one minute</p>
+    <h1>Add Formula Desk to Excel</h1>
+    <p class="lead">Puts a Formula Desk button on Excel's Home tab. Ask a question about the sheet you have open and it writes the formula into a cell. It also adds VAT columns. Your data stays in your workbook.</p>
+
+    <div class="os" role="tablist" aria-label="Your computer">
+      <button role="tab" data-os="mac">Mac</button>
+      <button role="tab" data-os="win">Windows</button>
+      <button role="tab" data-os="web">Excel on the web</button>
     </div>
-    <div class="row"><a class="btn btn--primary btn--lg" style="white-space:normal;text-align:center" href="manifest.xml" download="formula-desk-manifest.xml">Download the add-in file (manifest.xml)</a></div>
-    <p class="muted">The file only tells Excel where the panel lives (this website). Your data stays in your workbook; the panel reads it inside Excel.</p>
 
-    <section class="card">
-      <h2>Excel on the web (excel.office.com)</h2>
-      <ol>
-        <li>Open any workbook in Excel on the web.</li>
-        <li>Go to <b>Home</b> &gt; <b>Add-ins</b>, then choose <b>More Settings</b>.</li>
-        <li>In the Office Add-ins box, choose <b>Upload My Add-in</b>.</li>
-        <li><b>Browse</b> to the manifest file you downloaded, then choose <b>Upload</b>.</li>
-        <li>The <b>Formula Desk</b> button appears on the Home tab.</li>
-      </ol>
-      <p class="muted">Excel keeps it in this browser. If you clear the browser data or use another browser, upload it again.</p>
-    </section>
-
-    <section class="card">
-      <h2>Excel on Windows</h2>
-      <ol>
-        <li>Make a folder, for example <code>C:\FormulaDesk</code>, and put the manifest file in it.</li>
-        <li>Share the folder: right-click it, <b>Properties</b> &gt; <b>Sharing</b> &gt; <b>Share</b>. Note the network path it shows, such as <code>\\YOUR-PC\FormulaDesk</code>.</li>
-        <li>In Excel: <b>File</b> &gt; <b>Options</b> &gt; <b>Trust Center</b> &gt; <b>Trust Center Settings</b> &gt; <b>Trusted Add-in Catalogs</b>.</li>
-        <li>Paste the network path into <b>Catalog Url</b>, choose <b>Add catalog</b>, tick <b>Show in Menu</b>, then <b>OK</b>.</li>
-        <li>Close Excel and open it again.</li>
-        <li><b>Home</b> &gt; <b>Add-ins</b> &gt; <b>Advanced</b>, open the <b>SHARED FOLDER</b> tab, pick Formula Desk and choose <b>Add</b>.</li>
-      </ol>
-    </section>
-
-    <section class="card">
+    <section class="card" data-pane="mac">
       <h2>Excel on a Mac</h2>
-      <ol>
-        <li>In Finder, choose <b>Go</b> &gt; <b>Go to Folder</b> and open <code>~/Library/Containers/com.microsoft.Excel/Data/Documents/wef</code>. If the <code>wef</code> folder is not there, create it.</li>
-        <li>Copy the manifest file into that folder.</li>
-        <li>Open Excel (or restart it if it is open), open a workbook, then choose <b>Home</b> &gt; <b>Add-ins</b> and pick Formula Desk.</li>
+      <ol class="steps2">
+        <li><div><p>Open <b>Terminal</b>: press <b>Cmd + Space</b>, type <b>Terminal</b>, press Return.</p></div></li>
+        <li><div><p>Copy this line, paste it into Terminal and press Return.</p>
+          <div class="cmd"><div class="cmd__bar"><span>Terminal</span><button class="btn btn--tiny" data-copy="mac-cmd">Copy</button></div><pre id="mac-cmd">mkdir -p ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef &amp;&amp; curl -fsSL https://roystan-passanha.github.io/formula-desk/addin/manifest.xml -o ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/formula-desk.xml &amp;&amp; echo "Done. Quit Excel (Cmd+Q) and open it again."</pre></div>
+          <p class="muted">If the Mac asks whether Terminal may access data from other apps, choose Allow. The line only puts one small file in Excel's add-in folder.</p></div></li>
+        <li><div><p>Quit Excel with <b>Cmd + Q</b>, open it again, open a workbook and choose <b>Home &gt; Add-ins &gt; Formula Desk</b>.</p></div></li>
+      </ol>
+      <details><summary>Rather not use Terminal?</summary><p class="muted" style="margin-top:8px">Download the <a href="manifest.xml" download="formula-desk-manifest.xml">add-in file</a>. In Finder press Cmd + Shift + G, open <code>~/Library/Containers/com.microsoft.Excel/Data/Documents</code>, make a folder called <code>wef</code> if there is none, and drop the file into it. Then do step 3.</p></details>
+      <details><summary>Remove it</summary><div class="cmd"><div class="cmd__bar"><span>Terminal</span><button class="btn btn--tiny" data-copy="mac-rm">Copy</button></div><pre id="mac-rm">rm ~/Library/Containers/com.microsoft.Excel/Data/Documents/wef/formula-desk.xml</pre></div></details>
+    </section>
+
+    <section class="card" data-pane="win">
+      <h2>Excel on Windows</h2>
+      <ol class="steps2">
+        <li><div><p>Download the installer.</p><p style="margin-top:8px"><a class="btn btn--primary" href="install-windows.cmd" download="install-formula-desk.cmd">Download install-formula-desk.cmd</a></p></div></li>
+        <li><div><p>Double-click the file in your Downloads folder.</p><p class="muted">Windows may show "Windows protected your PC" because the file is new. Choose <b>More info</b>, then <b>Run anyway</b>. It needs no admin rights: it saves the add-in file and adds one entry for your user so Excel can find it.</p></div></li>
+        <li><div><p>Close Excel completely, open it again, open a workbook and choose <b>Home &gt; Add-ins &gt; Formula Desk</b>.</p></div></li>
+      </ol>
+      <details><summary>See exactly what the installer runs</summary><div class="cmd"><div class="cmd__bar"><span>install-formula-desk.cmd</span></div><pre>curl -fsSL https://roystan-passanha.github.io/formula-desk/addin/manifest.xml -o "%LOCALAPPDATA%\FormulaDesk\manifest.xml"
+reg add "HKCU\Software\Microsoft\Office\16.0\WEF\Developer" /v "1143f8bb-ac1a-4247-a5c0-9d4d7a06be3e" /t REG_SZ /d "%LOCALAPPDATA%\FormulaDesk\manifest.xml" /f</pre></div><p class="muted" style="margin-top:6px">This is the same entry Microsoft's own add-in developer tools write. On a work laptop, IT may block add-ins that are not from the Microsoft store; if the button does not appear, use Excel on the web instead.</p></details>
+      <details><summary>Remove it</summary><p class="muted" style="margin-top:8px">Run <a href="uninstall-windows.cmd" download="uninstall-formula-desk.cmd">uninstall-formula-desk.cmd</a>, then restart Excel.</p></details>
+    </section>
+
+    <section class="card" data-pane="web">
+      <h2>Excel on the web (excel.office.com)</h2>
+      <ol class="steps2">
+        <li><div><p>Download the add-in file.</p><p style="margin-top:8px"><a class="btn btn--primary" href="manifest.xml" download="formula-desk-manifest.xml">Download formula-desk-manifest.xml</a></p></div></li>
+        <li><div><p>Open any workbook at excel.office.com and go to <b>Home &gt; Add-ins &gt; More Settings &gt; Upload My Add-in</b>.</p></div></li>
+        <li><div><p>Choose <b>Browse</b>, pick the file, then <b>Upload</b>. The Formula Desk button appears on the Home tab.</p><p class="muted">Excel keeps it in this browser. After clearing browser data or switching browsers, upload it again.</p></div></li>
       </ol>
     </section>
 
     <section class="card">
       <h2>For a whole company</h2>
-      <p class="muted">A Microsoft 365 admin can add the same manifest for everyone under Integrated apps in the Microsoft 365 admin center, so nobody has to install it by hand.</p>
+      <p class="muted">A Microsoft 365 admin can add the same <a href="manifest.xml" download="formula-desk-manifest.xml">add-in file</a> once under Integrated apps in the Microsoft 365 admin center. Everyone then gets the button with nothing to install.</p>
     </section>
-    <p class="muted">Needs Excel 2019 or later, Microsoft 365, or Excel on the web. <a href="../">Back to Formula Desk</a> · <a href="https://github.com/Roystan-passanha/formula-desk">Source code</a></p>
+    <p class="muted">Needs Excel 2019 or later, Microsoft 365, or Excel on the web. Not using Excel? <a href="../">Try Formula Desk in the browser</a>. <a href="https://github.com/Roystan-passanha/formula-desk">Source code</a></p>
   </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script>
+    const ua = navigator.userAgent, guess = /iPhone|iPad|Android/.test(ua) ? 'web' : /Mac/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : 'web';
+    const pick = os => { document.querySelectorAll('[data-os]').forEach(b => { b.classList.toggle('is-on', b.dataset.os === os); b.setAttribute('aria-selected', b.dataset.os === os); }); document.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== os; }); };
+    document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => pick(b.dataset.os)));
+    pick(guess);
+    let t; const toast = s => { const el = document.getElementById('toast'); el.textContent = s; el.hidden = false; clearTimeout(t); t = setTimeout(() => { el.hidden = true; }, 2200); };
+    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => { const text = document.getElementById(b.dataset.copy).textContent; try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into Terminal and press Return.'); } catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Selected. Press Cmd + C to copy.'); } }));
+  </script>
 </body>
 </html>
