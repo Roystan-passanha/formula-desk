@@ -1,6 +1,6 @@
 // Writes the workbook people download: their data, plus an Answers sheet where every answer is a live formula.
 import { isDate } from './sheet.js';
-import { makeRefs, quote, crit } from './engine.js';
+import { makeRefs, rowFormula } from './engine.js';
 
 /** Excel keeps newer functions under a prefix inside the file, or it shows #NAME? on opening. */
 export const forFile = f => f.replace(/^=/, '').replace(/\b(MAXIFS|MINIFS|UNIQUE)\(/g, '_xlfn.$1(').replace(/\bFILTER\(/g, '_xlfn._xlws.FILTER(');
@@ -35,8 +35,7 @@ export function answersSheet(XLSX, items, table, withValues = true) {
       put([cell(a.groupName), cell(a.how === 'count' ? 'Rows' : a.how === 'distinct' ? 'Different' : a.how === 'avg' ? 'Average' : 'Total'), cell(a.table.some(r => r.share !== null) ? 'Share' : ''), cell(`Works in ${a.version}`)]);
       const top = rows.length + 1;
       a.table.forEach((r, k) => {
-        const at = top + k; let f = r.formula;
-        if (r.crit.kind === 'eq') { const g = R(r.crit.col); f = f.replace(`${g},${quote(crit(r.label))}`, `${g},A${at}`).replace(`(${g}=${quote(r.label)})`, `(${g}=A${at})`); }
+        const at = top + k, f = rowFormula(r, R, `A${at}`);
         put([cell(r.label), fcell(f, V(r.value), r.value % 1 ? '#,##0.00' : '#,##0'), r.share === null ? cell('') : fcell(`B${at}/SUM($B$${top}:$B$${top + a.table.length - 1})`, V(a.table.length && rowsShare(a, r)), '0.0%')]);
       });
     }

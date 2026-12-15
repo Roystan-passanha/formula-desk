@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Formula Desk add-in for Excel. Upload this file in Excel to add the Formula Desk button to the Home tab. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>1143f8bb-ac1a-4247-a5c0-9d4d7a06be3e</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Roystan Passanha</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Formula Desk"/>
+  <Description DefaultValue="Ask your sheet a question in plain English. Get the answer and the Excel formula, put straight into your cells. Also adds VAT and other calculated columns."/>
+  <IconUrl DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/icon-64.png"/>
+  <SupportUrl DefaultValue="https://github.com/Roystan-passanha/formula-desk"/>
+  <AppDomains>
+    <AppDomain>https://roystan-passanha.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.7">
+      <Set Name="ExcelApi" MinVersion="1.7"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="FormulaDesk.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="FormulaDesk.Open">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>FormulaDesk.Pane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/Roystan-passanha/formula-desk"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://roystan-passanha.github.io/formula-desk/addin/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Formula Desk is ready"/>
+        <bt:String id="Group.Label" DefaultValue="Formula Desk"/>
+        <bt:String id="Button.Label" DefaultValue="Formula Desk"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Open it from the Home tab. Ask a question about the sheet and put the formula in any cell."/>
+        <bt:String id="Button.Tooltip" DefaultValue="Ask this sheet a question and get the Excel formula, or add a VAT column."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

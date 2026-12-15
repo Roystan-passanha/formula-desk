@@ -58,3 +58,14 @@ test('says what it cannot do instead of guessing', () => {
   assert.ok(ask('what share').error);
   assert.ok(ask('revenue for Dubai and Sharjah in Electronics and Furniture').error);
 });
+import { fromExcel, isDateFormat, colIndex } from '../js/sheet.js';
+test('reads what the Excel add-in gets from a used range', () => {
+  assert.equal(colIndex('A'), 0); assert.equal(colIndex('AA'), 26); assert.equal(colIndex('ZZ'), 701);
+  assert.ok(isDateFormat('dd/mm/yyyy') && isDateFormat('d-mmm-yy') && isDateFormat('[$-409]mmmm d, yyyy') && isDateFormat('yyyy-mm-dd hh:mm'));
+  assert.ok(!isDateFormat('General') && !isDateFormat('#,##0.00') && !isDateFormat('0%') && !isDateFormat('"Day "0') && !isDateFormat(''));
+  const aoa = fromExcel("'Q3 report'!B3:D5", [['Name', 'Amount', 'Joined'], ['Ali', 9000, 45047], ['Bea', '', 45323]], [['General', 'General', 'General'], ['General', '#,##0', 'dd/mm/yyyy'], ['General', '#,##0', 'dd/mm/yyyy']]);
+  const t = toTable(aoa, 'Q3 report');
+  assert.deepEqual(t.cols.map(c => [c.name, c.letter, c.type]), [['Name', 'B', 'text'], ['Amount', 'C', 'number'], ['Joined', 'D', 'date']]);
+  assert.equal(t.first, 4); assert.equal(t.last, 5); assert.equal(t.rows[1][1], null);
+  assert.equal(t.rows[0][2].toISOString().slice(0, 10), '2023-05-01');
+});

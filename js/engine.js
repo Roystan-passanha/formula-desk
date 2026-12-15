@@ -173,3 +173,10 @@ export function chips(intent, cols) {
   for (const f of intent.filters) out.push(describe(f, cols));
   return out;
 }
+
+/** A table row's formula with its group label read from a cell (for example A5) instead of typed in. */
+export function rowFormula(r, R, cellRef) {
+  if (r.crit.kind !== 'eq') return r.formula;
+  const g = R(r.crit.col);
+  return r.formula.replace(`${g},${quote(crit(r.label))}`, `${g},${cellRef}`).replace(`(${g}=${quote(r.label)})`, `(${g}=${cellRef})`);
+}

@@ -8,6 +8,14 @@ Ask a question about an Excel file in plain English. Formula Desk gives the answ
 
 The file is read inside the browser. Nothing is uploaded.
 
+## Inside Excel (add-in)
+
+Formula Desk also runs as an Excel add-in, so there is nothing to upload. It adds a **Formula Desk** button to the Home tab. The panel reads the sheet you have open, answers questions, and puts the formula (or a whole table of formulas) at the cell you select. Excel then works it out and the panel checks the result matches.
+
+It has a second tab, **Add a column**: VAT amount, price including VAT, price before VAT, VAT inside a VAT-inclusive price, an increase or discount by a percentage, or each row's share of the total. It writes one formula per row in the first empty column after the data, for example `=IF(J2="","",J2*5%)`.
+
+How to add it: download [`addin/manifest.xml`](addin/manifest.xml) and follow the steps on the [install page](https://roystan-passanha.github.io/formula-desk/addin/install.html) for Excel on the web, Windows or Mac. It needs Excel 2019 or later, Microsoft 365, or Excel on the web. The panel is a web page on this site; the manifest only tells Excel where to find it.
+
 ## What you can ask
 
 | You type | You get |

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula Desk</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header class="head">
+    <span class="fx" aria-hidden="true">fx</span><strong>Formula Desk</strong>
+    <span class="spacer"></span>
+    <button class="btn btn--tiny" id="btn-read" title="Read the active sheet again">Read sheet</button>
+  </header>
+  <p class="status" id="status" role="status">Opening…</p>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-ask" aria-selected="true" class="is-on">Ask</button>
+    <button role="tab" id="tab-col" aria-selected="false">Add a column</button>
+  </nav>
+
+  <section id="pane-ask" class="pane">
+    <form id="ask" class="ask" autocomplete="off">
+      <input id="q" type="text" placeholder="e.g. total revenue by region in Q2" aria-label="Your question">
+      <button class="btn btn--primary" type="submit">Ask</button>
+    </form>
+    <div class="ideas" id="ideas"></div>
+    <div id="answer" aria-live="polite"></div>
+    <details class="cols"><summary>Columns on this sheet</summary><ul id="cols"></ul></details>
+  </section>
+
+  <section id="pane-col" class="pane" hidden>
+    <p class="muted">Adds a new column next to your data, with one formula per row.</p>
+    <label class="field">Based on <select id="c-src"></select></label>
+    <label class="field">Work out
+      <select id="c-kind">
+        <option value="vat">VAT amount</option>
+        <option value="inc">Price including VAT</option>
+        <option value="exc">Price before VAT (from a price that includes VAT)</option>
+        <option value="vatin">VAT inside a price that includes VAT</option>
+        <option value="up">Increase by a percentage</option>
+        <option value="down">Discount by a percentage</option>
+        <option value="pct">Each row as a % of the column total</option>
+      </select>
+    </label>
+    <label class="field" id="rate-field">Rate (%) <input id="c-rate" type="number" value="5" min="0" step="0.5"></label>
+    <label class="field">New column heading <input id="c-name" type="text"></label>
+    <div class="preview" id="c-preview"></div>
+    <button class="btn btn--primary btn--wide" id="c-go">Add the column</button>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="taskpane.js"></script>
+</body>
+</html>

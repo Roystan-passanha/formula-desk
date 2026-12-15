@@ -36,3 +36,27 @@ export function toTable(aoa, sheet = 'Data', headerRow = findHeader(aoa)) {
   const rows = body.map(r => cols.map(c => { const v = (r || [])[c.idx]; return blank(v) ? null : typeof v === 'string' ? v.trim() : v; }));
   return { sheet, headerRow, first: headerRow + 2, last: last + 1, cols, rows };
 }
+
+/** True for an Excel number format that shows a date, such as "dd/mm/yyyy" or "d-mmm-yy". */
+export function isDateFormat(fmt) {
+  if (!fmt || typeof fmt !== 'string' || /^general$/i.test(fmt)) return false;
+  const f = fmt.replace(/"[^"]*"/g, '').replace(/\[[^\]]*\]/g, '').replace(/\\./g, '');
+  return /[dy]/i.test(f) || /mmm/i.test(f);
+}
+/** Column letters to a 0-based index: A is 0, AA is 26. */
+export const colIndex = s => s.toUpperCase().split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+/**
+ * Builds rows of values as if read from A1, from what Excel's own API returns for a used range:
+ * its address (for example "'Q3 report'!B3:E7"), its values and its number formats. Date-formatted numbers become dates.
+ */
+export function fromExcel(address, values, formats) {
+  const m = /([A-Z]+)(\d+)(?::[A-Z]+\d+)?$/i.exec(String(address).split('!').pop());
+  const c0 = m ? colIndex(m[1]) : 0, r0 = m ? Number(m[2]) - 1 : 0;
+  const out = Array.from({ length: r0 }, () => []);
+  values.forEach((row, i) => out.push([...Array(c0).fill(null), ...row.map((v, j) => {
+    if (v === '' || v === null || v === undefined) return null;
+    if (typeof v === 'number' && formats && formats[i] && isDateFormat(formats[i][j])) return new Date(Math.round((v - 25569) * 86400000));
+    return v;
+  })]));
+  return out;
+}
